@@ -8,8 +8,9 @@ export default function WorkPage() {
   return (
     <>
       <section className="page-hero">
-        <p className="eyebrow">Work</p>
-        <SplitText as="h1" className="page-title" text="MADE TO STOP THE SCROLL." />
+        <p className="label">( Work )</p>
+        <p className="lede">Ideas are only as good as what they become. Websites we have built and design work we have crafted.</p>
+        <SplitText as="h1" className="page-title" text="LESS TALK. MORE WORK." />
       </section>
       <section className="section">
         <WorkGrid />

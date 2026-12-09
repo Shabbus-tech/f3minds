@@ -1,24 +1,24 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from "react";
 
-/** Shows a Higgsfield-generated image, with a branded gradient underneath until the file exists. */
+/** An image (lazy-loaded) over a brand-coloured base, so slots never look empty. */
 export default function Visual({
   src,
   colors,
   className = "",
   style,
+  alt = "",
 }: {
   src: string;
   colors: readonly [string, string] | [string, string];
   className?: string;
   style?: CSSProperties;
+  alt?: string;
 }) {
   return (
-    <div
-      className={`visual ${className}`}
-      style={{
-        backgroundImage: `url(${src}), radial-gradient(120% 120% at 20% 10%, ${colors[0]}, ${colors[1]} 70%)`,
-        ...style,
-      }}
-    />
+    <div className={`visual ${className}`} style={{ background: `linear-gradient(160deg, ${colors[0]}, ${colors[1]} 70%)`, ...style }}>
+      <img src={src} alt={alt} loading="lazy" decoding="async" onError={(e) => (e.currentTarget.style.display = "none")} />
+    </div>
   );
 }

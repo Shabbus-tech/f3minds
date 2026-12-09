@@ -2,22 +2,19 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CONTACT_EMAIL, services } from "@/lib/data";
+import { CONTACT_EMAIL, engagementModels, services } from "@/lib/data";
 
-const mixMap: Record<string, string> = { strategy: "Brand Strategy", video: "AI Video & Ads", social: "Social Media", ads: "Performance Marketing" };
-const budgets = ["Under $5k", "$5k – $15k", "$15k – $50k", "$50k+"];
+const models = [...engagementModels.map((m) => m.name), "Not sure yet"];
 
 /** Three-step enquiry. Opens the visitor's email app with everything filled in. */
 export default function ContactFlow() {
   const params = useSearchParams();
-  const initial = (params.get("mix") ?? "")
-    .split(",")
-    .map((m) => mixMap[m] ?? services.find((s) => s.slug === m)?.title)
-    .filter(Boolean) as string[];
+  const initial = [services.find((s) => s.slug === params.get("service"))?.title].filter(Boolean) as string[];
+  const initialModel = engagementModels.find((m) => m.slug === params.get("model"))?.name ?? "";
 
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<string[]>(initial);
-  const [budget, setBudget] = useState("");
+  const [budget, setBudget] = useState(initialModel);
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -25,7 +22,7 @@ export default function ContactFlow() {
   const canNext = step === 0 ? picked.length > 0 : step === 1 ? !!budget : form.name && /\S+@\S+\.\S+/.test(form.email);
 
   const submit = () => {
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nServices: ${picked.join(", ")}\nBudget: ${budget}\n\n${form.message}`;
+    const body = `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nServices: ${picked.join(", ")}\nEngagement: ${budget}\n\n${form.message}`;
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`New project: ${form.company || form.name}`)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -34,7 +31,7 @@ export default function ContactFlow() {
     return (
       <motion.div className="flow-done" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
         <h2 className="display">Thanks, {form.name.split(" ")[0]}!</h2>
-        <p className="lead">Your email app should have opened with everything filled in. Hit send and we&apos;ll reply within one business day.</p>
+        <p className="lead">Your email app should have opened with everything filled in. Hit send and we&apos;ll be in touch.</p>
       </motion.div>
     );
   }
@@ -42,7 +39,7 @@ export default function ContactFlow() {
   return (
     <div className="flow">
       <div className="flow-steps">
-        {["Services", "Budget", "Details"].map((s, i) => (
+        {["Services", "Engagement", "Details"].map((s, i) => (
           <span key={s} className={i <= step ? "on" : ""}>0{i + 1} {s}</span>
         ))}
       </div>
@@ -61,9 +58,9 @@ export default function ContactFlow() {
           )}
           {step === 1 && (
             <>
-              <h2 className="flow-q">Monthly budget?</h2>
+              <h2 className="flow-q">How would you like to work?</h2>
               <div className="flow-options">
-                {budgets.map((b) => (
+                {models.map((b) => (
                   <button key={b} className={`opt ${budget === b ? "on" : ""}`} onClick={() => setBudget(b)}>{b}</button>
                 ))}
               </div>

@@ -24,5 +24,5 @@ export default function AssetImage({
 
   if (missing) return <>{fallback}</>;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img ref={ref} src={src} alt={alt} className={className} onError={() => setMissing(true)} draggable={false} />;
+  return <img ref={ref} src={src} alt={alt} className={className} onError={() => setMissing(true)} draggable={false} loading="lazy" decoding="async" />;
 }

@@ -11,29 +11,22 @@ export default function ServicesAccordion() {
       {services.map((s, i) => (
         <div key={s.slug} className={`acc-item ${open === i ? "open" : ""}`}>
           <button className="acc-head" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
-            <span className="svc-num">0{i + 1}</span>
+            <span className="acc-n">{s.num}</span>
             <span className="acc-title">{s.title}</span>
-            <motion.span className="acc-plus" animate={{ rotate: open === i ? 45 : 0 }}>+</motion.span>
+            <span className="faq-icon" aria-hidden><i /><i /></span>
           </button>
           <AnimatePresence initial={false}>
             {open === i && (
-              <motion.div
-                className="acc-body"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-              >
+              <motion.div className="acc-body" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
                 <div className="acc-inner">
-                  <p>{s.description}</p>
-                  <ul>
-                    {s.deliverables.map((d, j) => (
-                      <motion.li key={d} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + j * 0.06 }}>
-                        {d}
-                      </motion.li>
-                    ))}
+                  <div>
+                    <p className="acc-headline">{s.headline}</p>
+                    <p className="muted">{s.description}</p>
+                    <Link href={`/services/${s.slug}`} className="arrow-link">Explore {s.short} <span aria-hidden>→</span></Link>
+                  </div>
+                  <ul className="caps">
+                    {s.capabilities.map((c, j) => <li key={c}><span>{String(j + 1).padStart(2, "0")}</span>{c}</li>)}
                   </ul>
-                  <Link href={`/services/${s.slug}`} className="btn btn-sm">Learn more</Link>
                 </div>
               </motion.div>
             )}

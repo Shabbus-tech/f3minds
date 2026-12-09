@@ -1,24 +1,34 @@
-import ParticleHero from "@/components/ParticleHero";
-import Marquee from "@/components/Marquee";
-import StackCards from "@/components/StackCards";
-import RingGallery from "@/components/RingGallery";
-import ImageTrail from "@/components/ImageTrail";
-import ScrollWords from "@/components/ScrollWords";
-import ZoomThrough from "@/components/ZoomThrough";
-import Skew from "@/components/Skew";
+import Hero from "@/components/home/Hero";
+import Thinking from "@/components/home/Thinking";
+import Services from "@/components/home/Services";
+import Difference from "@/components/home/Difference";
+import Process from "@/components/home/Process";
+import Work from "@/components/home/Work";
+import Engagement from "@/components/home/Engagement";
+import Industries from "@/components/home/Industries";
+import Faq from "@/components/home/Faq";
+import FinalCta from "@/components/home/FinalCta";
+import { faqs } from "@/lib/data";
 
 export default function Home() {
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
   return (
     <>
-      <ParticleHero />
-      <Skew>
-        <Marquee items={["Brand Strategy", "AI Video Ads", "Social Media", "Performance", "Web Experiences", "Design"]} />
-        <ScrollWords text="We are F3 Minds. We blend strategy, design, websites and AI-generated video into campaigns that stop the scroll and start conversations." />
-      </Skew>
-      <ZoomThrough />
-      <StackCards />
-      <RingGallery />
-      <ImageTrail />
+      <Hero />
+      <Thinking />
+      <Services />
+      <Difference />
+      <Process />
+      <Work />
+      <Engagement />
+      <Industries />
+      <Faq />
+      <FinalCta />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     </>
   );
 }

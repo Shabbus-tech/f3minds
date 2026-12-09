@@ -1,36 +1,34 @@
-"use client";
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import Magnetic from "./Magnetic";
+import { services } from "@/lib/data";
 
 export default function Footer() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-40%", "0%"]);
-
   return (
-    <footer ref={ref} className="footer">
-      <motion.div style={{ y }} className="footer-inner">
-        <p className="eyebrow">Have a project in mind?</p>
-        <Link href="/contact" className="footer-big" data-cursor="Let's talk">
-          Let&apos;s make it <em>unforgettable</em>
-        </Link>
-        <div className="footer-row">
-          <Magnetic><Link href="/contact" className="btn">Start a project</Link></Magnetic>
-          <nav>
-            <Link href="/services">Services</Link>
-            <Link href="/work">Work</Link>
-            <Link href="/studio">AI Studio</Link>
-            <Link href="/about">About</Link>
-          </nav>
+    <footer className="footer">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <Link href="/" className="footer-logo">F3 MINDS</Link>
+          <p className="footer-tag">Minds That Move Brands.</p>
+          <p className="muted">We turn strategy, creativity and technology into meaningful business growth.</p>
+          <a href="mailto:contact@f3minds.com" className="footer-mail">contact@f3minds.com</a>
         </div>
-        <div className="footer-base">
-          <span>© {new Date().getFullYear()} F3 Minds</span>
-          <a href="mailto:contact@f3minds.com">contact@f3minds.com</a>
-          <span>Fast ideas · Fearless creative · Future-ready growth</span>
-        </div>
-      </motion.div>
+        <nav aria-label="Footer navigation">
+          <p className="label">Navigation</p>
+          <Link href="/">Home</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/work">Work</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
+        <nav aria-label="Services">
+          <p className="label">Services</p>
+          {services.map((s) => <Link key={s.slug} href={`/services/${s.slug}`}>{s.short}</Link>)}
+        </nav>
+      </div>
+      <div className="footer-giant" aria-hidden>F3 MINDS</div>
+      <div className="footer-base">
+        <span>Copyright © 2026 F3 Minds. All rights reserved.</span>
+        <span>India · Worldwide</span>
+      </div>
     </footer>
   );
 }

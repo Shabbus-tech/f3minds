@@ -1,0 +1,13 @@
+{
+  "_note": "Edit prompts freely. Each entry becomes assets/generated/<name>.jpg. Model is any Higgsfield text-to-image application id.",
+  "model": "bytedance/seedream/v4/text-to-image",
+  "images": [
+    {"name": "hero", "aspect_ratio": "16:9", "prompt": "Cinematic wide shot of a futuristic creative studio at night, neon violet and lime green light, glowing screens showing ad campaigns, moody haze, shallow depth of field, premium editorial look, no text"},
+    {"name": "studio", "aspect_ratio": "9:16", "prompt": "Vertical cinematic product shot of a sleek sneaker floating in mid-air, violet and lime rim lighting, dark background, particles, high-end commercial photography, no text"},
+    {"name": "work-1", "aspect_ratio": "9:16", "prompt": "High-fashion editorial portrait, model in bold spring streetwear, coral and electric purple color grade, studio lighting, magazine cover quality, no text"},
+    {"name": "work-2", "aspect_ratio": "4:3", "prompt": "Premium sparkling drink can splashing in crystal clear water, cyan backlight, dark navy background, commercial product photography, no text"},
+    {"name": "work-3", "aspect_ratio": "4:3", "prompt": "Athlete mid-sprint on a dark track, dramatic lime green light trails, motion blur, sportswear ad campaign, no text"},
+    {"name": "work-4", "aspect_ratio": "16:9", "prompt": "Luxury modern villa at golden hour, infinity pool, warm orange and magenta sky, architectural photography, wide angle, no text"},
+    {"name": "work-5", "aspect_ratio": "4:3", "prompt": "Minimal skincare bottle on lavender stone pedestal, soft purple gradient background, water droplets, beauty product photography, no text"}
+  ]
+}

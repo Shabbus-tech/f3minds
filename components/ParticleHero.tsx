@@ -29,7 +29,7 @@ export default function ParticleHero() {
 
         <motion.div className="phero-a" style={{ opacity: a }}>
           <p className="eyebrow"><Scramble text="AI-POWERED MARKETING AGENCY" /></p>
-          <p className="phero-hint">Move your cursor through the particles · scroll to transform</p>
+          <p className="phero-hint">Move through the particles · click for a shockwave · scroll to transform</p>
         </motion.div>
 
         <motion.div className="phero-b" style={{ opacity: b, y: bY }}>

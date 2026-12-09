@@ -8,7 +8,7 @@ A multi-page, scroll-driven site for **F3 Minds**, built in the style of Higgsfi
 
 | Route | What's interactive |
 |---|---|
-| `/` | 16k-particle WebGL hero (forms F3 MINDS, scatters from the cursor, morphs into a sphere and galaxy on scroll), scroll-lit manifesto, stacking service cards, draggable 3D ring of projects, cursor image-trail finale |
+| `/` | 16k-particle WebGL hero with bloom (particles fly in and assemble F3 MINDS, scatter from the cursor, click for a shockwave, morph into a sphere and galaxy on scroll), "THINK BIGGER" fly-through, scroll-lit manifesto, stacking service cards, draggable 3D ring of projects, cursor image-trail finale |
 | `/services`, `/services/[slug]` | Animated accordion, per-service pages |
 | `/work`, `/work/[slug]` | Animated category filter, case studies with clip-path parallax |
 | `/studio` | Higgsfield prompt playground (demo or live), pipeline |

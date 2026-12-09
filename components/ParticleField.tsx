@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MotionValue } from "framer-motion";
+import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 
 const vertex = /* glsl */ `
   uniform float uProgress;
@@ -10,12 +11,15 @@ const vertex = /* glsl */ `
   uniform vec3 uMouse;
   uniform float uSize;
   uniform float uPixelRatio;
+  uniform float uIntro;
+  uniform vec3 uShock;   // xy = centre, z = start time
   attribute vec3 aText;
   attribute vec3 aSphere;
   attribute vec3 aGalaxy;
   attribute float aRand;
   varying float vRand;
   varying float vGlow;
+  varying float vStage;
 
   vec3 rotY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c*p.x + s*p.z, p.y, -s*p.x + c*p.z); }
 
@@ -29,6 +33,12 @@ const vertex = /* glsl */ `
     vec3 galaxy = rotY(aGalaxy, uTime * 0.12 + length(aGalaxy.xz) * 0.15);
     vec3 pos = mix(mix(aText, sphere, t1), galaxy, t2);
 
+    // Intro: fly in from deep space
+    float it = smoothstep(aRand * 0.45, 0.55 + aRand * 0.45, uIntro);
+    it = 1.0 - pow(1.0 - it, 3.0);
+    vec3 far = normalize(aSphere + 0.001) * (14.0 + aRand * 18.0) + vec3(0.0, 0.0, -10.0 * aRand);
+    pos = mix(far, pos, it);
+
     // Living motion
     pos += 0.04 * vec3(sin(uTime * 1.3 + aRand * 40.0), cos(uTime * 1.1 + aRand * 30.0), sin(uTime * 0.9 + aRand * 20.0));
     // Explode outwards mid-morph
@@ -41,7 +51,16 @@ const vertex = /* glsl */ `
     float force = smoothstep(1.6, 0.0, dist);
     pos.xy += normalize(dir.xy + 0.0001) * force * 1.1;
     pos.z += force * 0.8;
+    // Click shockwave
+    float age = uTime - uShock.z;
+    vec2 sd = pos.xy - uShock.xy;
+    float sdist = length(sd);
+    float wave = exp(-pow(sdist - age * 7.0, 2.0) * 1.5) * exp(-age * 1.2) * step(0.0, age);
+    pos.xy += normalize(sd + 0.0001) * wave * 1.6;
+    pos.z += wave * 2.5;
+    force = max(force, wave);
     vGlow = force;
+    vStage = uProgress;
 
     vec4 mv = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mv;
@@ -53,6 +72,7 @@ const vertex = /* glsl */ `
 const fragment = /* glsl */ `
   varying float vRand;
   varying float vGlow;
+  varying float vStage;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     float a = smoothstep(0.5, 0.0, d);
@@ -61,6 +81,9 @@ const fragment = /* glsl */ `
     vec3 pink = vec3(1.0, 0.48, 0.71);
     vec3 col = mix(cream, lime, step(0.55, vRand));
     col = mix(col, pink, step(0.93, vRand));
+    // Shift palette toward violet and pink in the galaxy stage
+    vec3 violet = vec3(0.48, 0.36, 1.0);
+    col = mix(col, mix(violet, pink, vRand), smoothstep(1.2, 2.0, vStage) * step(0.4, vRand));
     col = mix(col, vec3(1.0), vGlow * 0.6);
     gl_FragColor = vec4(col, a * (0.75 + vGlow * 0.25));
   }
@@ -138,19 +161,42 @@ function Particles({ progress, count, textWidth }: { progress: MotionValue<numbe
       uMouse: { value: new THREE.Vector3(99, 99, 0) },
       uSize: { value: 26 },
       uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) },
+      uIntro: { value: 0 },
+      uShock: { value: new THREE.Vector3(0, 0, -100) },
     }),
     [gl]
   );
 
   const group = useRef<THREE.Points>(null);
+  const shockReq = useRef(false);
+  const moved = useRef(false);
+  useEffect(() => {
+    const mv = () => (moved.current = true);
+    window.addEventListener("pointermove", mv, { once: true });
+    return () => window.removeEventListener("pointermove", mv);
+  }, []);
+  useEffect(() => {
+    const el = document.querySelector<HTMLElement>(".phero-sticky");
+    const down = (e: PointerEvent) => {
+      if ((e.target as HTMLElement).closest("a, button")) return;
+      shockReq.current = true;
+    };
+    el?.addEventListener("pointerdown", down);
+    return () => el?.removeEventListener("pointerdown", down);
+  }, [gl]);
   useFrame((state, delta) => {
     const m = mat.current;
     if (!m) return;
     m.uniforms.uTime.value += delta;
+    m.uniforms.uIntro.value = Math.min(1, m.uniforms.uIntro.value + delta / 2.8);
+    if (shockReq.current) {
+      shockReq.current = false;
+      m.uniforms.uShock.value.set((state.pointer.x * viewport.width) / 2, (state.pointer.y * viewport.height) / 2, m.uniforms.uTime.value);
+    }
     // Scroll 0..1 → morph 0..2
     const target = progress.get() * 2.2;
     m.uniforms.uProgress.value += (target - m.uniforms.uProgress.value) * Math.min(1, delta * 4);
-    mouse.current.set((state.pointer.x * viewport.width) / 2, (state.pointer.y * viewport.height) / 2, 0);
+    if (moved.current) mouse.current.set((state.pointer.x * viewport.width) / 2, (state.pointer.y * viewport.height) / 2, 0);
     m.uniforms.uMouse.value.lerp(mouse.current, Math.min(1, delta * 8));
     if (group.current) {
       const tilt = Math.min(1, Math.max(0, m.uniforms.uProgress.value - 1));
@@ -187,8 +233,13 @@ export default function ParticleField({ progress }: { progress: MotionValue<numb
 
   if (!cfg) return null;
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 50 }} dpr={[1, 2]} gl={{ antialias: false, alpha: true }} resize={{ offsetSize: true }}>
+    <Canvas camera={{ position: [0, 0, 8], fov: 50 }} dpr={[1, 2]} gl={{ antialias: false, alpha: false }} resize={{ offsetSize: true }}>
+      <color attach="background" args={["#05100a"]} />
       <Particles progress={progress} count={cfg.count} textWidth={cfg.width} />
+      <EffectComposer>
+        <Bloom intensity={1.1} luminanceThreshold={0.15} luminanceSmoothing={0.6} mipmapBlur />
+        <Vignette offset={0.25} darkness={0.75} />
+      </EffectComposer>
     </Canvas>
   );
 }

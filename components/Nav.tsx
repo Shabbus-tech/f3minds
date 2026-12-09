@@ -80,8 +80,8 @@ export default function Nav() {
               ))}
             </ul>
             <motion.div className="menu-foot" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.7 } }}>
-              <span>hello@f3minds.com</span>
-              <span>Instagram · LinkedIn · TikTok</span>
+              <a href="mailto:contact@f3minds.com">contact@f3minds.com</a>
+              <a href="https://www.behance.net/ferozshaik665e" target="_blank" rel="noopener noreferrer">Behance ↗</a>
             </motion.div>
           </motion.div>
         )}

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "@/lib/data";
+import { BEHANCE_URL, projects } from "@/lib/data";
 import SplitText from "@/components/SplitText";
 import Reveal from "@/components/Reveal";
-import ParallaxVisual from "@/components/ParallaxVisual";
+import ProjectCover from "@/components/ProjectCover";
+import Magnetic from "@/components/Magnetic";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -21,27 +22,36 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (i < 0) notFound();
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
+  const isWeb = p.kind === "Website";
 
   return (
     <>
       <section className="page-hero">
-        <p className="eyebrow">{p.client} · {p.year}</p>
+        <p className="eyebrow">{p.kind} · {p.category}</p>
         <SplitText as="h1" className="page-title" text={p.title.toUpperCase()} />
         <p className="lead">{p.summary}</p>
+        <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+        <div className="row">
+          {p.url ? (
+            <Magnetic>
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn" data-cursor="Open">
+                {isWeb ? "Visit live site ↗" : "View full case study on Behance ↗"}
+              </a>
+            </Magnetic>
+          ) : (
+            <span className="muted small">{isWeb ? "Live link available on request." : ""}</span>
+          )}
+          <Link href="/contact" className="btn btn-ghost">Start a similar project</Link>
+        </div>
       </section>
-      <ParallaxVisual src={p.image} colors={p.colors} />
-      <section className="section case-grid">
-        <Reveal>
-          <p className="eyebrow">Services</p>
-          <ul className="deliverables">{p.services.map((s) => <li key={s}>{s}</li>)}</ul>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h3 className="h3">The challenge</h3>
-          <p className="body-lg">{p.challenge}</p>
-          <h3 className="h3">Our approach</h3>
-          <p className="body-lg">{p.approach}</p>
-        </Reveal>
-      </section>
+      <Reveal className="case-cover">
+        <ProjectCover p={p} />
+      </Reveal>
+      {!isWeb && (
+        <section className="section">
+          <p className="muted">More design work on <a href={BEHANCE_URL} target="_blank" rel="noopener noreferrer" className="link">Behance ↗</a></p>
+        </section>
+      )}
       <Link href={`/work/${next.slug}`} className="next-link" data-cursor="Next">
         <span className="eyebrow">Next project</span>
         <span className="next-title">{next.title}</span>

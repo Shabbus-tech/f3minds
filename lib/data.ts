@@ -59,90 +59,59 @@ export const services: Service[] = [
 
 export type Project = {
   slug: string;
-  client: string;
   title: string;
+  kind: "Website" | "Design";
   category: string;
-  year: string;
-  colors: [string, string];
-  image: string;
+  tags: string[];
   summary: string;
-  challenge: string;
-  approach: string;
-  services: string[];
+  /** Live site (websites) or Behance case study (design). */
+  url?: string;
+  /** Cover image. Websites fall back to a browser-frame card until /assets/work/<slug>.jpg exists. */
+  image: string;
+  colors: [string, string];
 };
 
+const be = (id: string) => `https://mir-s3-cdn-cf.behance.net/projects/404/${id}.jpg`;
+const web = (slug: string) => `/assets/work/${slug}.jpg`;
+
 export const projects: Project[] = [
-  {
-    slug: "spring-drop",
-    client: "Fashion label",
-    title: "Spring Drop Campaign",
-    category: "Fashion",
-    year: "2026",
-    colors: ["#ff5f6d", "#5b2cff"],
-    image: "/assets/generated/work-1.jpg",
-    summary: "A full seasonal campaign of editorial imagery and motion, produced without a single physical shoot.",
-    challenge: "Launch a new collection across social and paid channels with a tight timeline and budget.",
-    approach:
-      "We art-directed editorial looks in Higgsfield, animated the strongest frames into short films and cut dozens of ad variations for testing.",
-    services: ["AI Video & Ads", "Content Production", "Social Media"],
-  },
-  {
-    slug: "splash-launch",
-    client: "Beverage brand",
-    title: "Splash Product Launch",
-    category: "Beverage",
-    year: "2026",
-    colors: ["#00d2ff", "#0b1f3a"],
-    image: "/assets/generated/work-2.jpg",
-    summary: "A cinematic product film and launch kit for a new sparkling drink.",
-    challenge: "Create premium, high-speed liquid shots without the cost of phantom-camera production.",
-    approach: "Generated hero product stills, turned them into slow-motion camera moves and built a launch landing page around them.",
-    services: ["AI Video & Ads", "Web Experiences"],
-  },
-  {
-    slug: "sprint-series",
-    client: "Fitness brand",
-    title: "Sprint Social Series",
-    category: "Fitness",
-    year: "2025",
-    colors: ["#c6ff3d", "#14532d"],
-    image: "/assets/generated/work-3.jpg",
-    summary: "A weekly short-form series built to grow an athletic community.",
-    challenge: "Stay on a high-volume posting schedule without the content feeling repetitive.",
-    approach: "A modular creative system: recurring formats, AI-generated backdrops and a weekly test-and-learn loop.",
-    services: ["Social Media", "Performance Marketing"],
-  },
-  {
-    slug: "villa-reels",
-    client: "Real estate developer",
-    title: "Villa Walkthrough Reels",
-    category: "Real estate",
-    year: "2025",
-    colors: ["#ffb347", "#7a1f5c"],
-    image: "/assets/generated/work-4.jpg",
-    summary: "Cinematic property reels that sold the lifestyle before construction finished.",
-    challenge: "Market properties that didn't exist yet.",
-    approach: "Generated photoreal interiors and exteriors from renders, then produced camera-moving walkthrough reels.",
-    services: ["Content Production", "AI Video & Ads"],
-  },
-  {
-    slug: "glow-skincare",
-    client: "Beauty brand",
-    title: "Glow Skincare Visuals",
-    category: "Beauty",
-    year: "2025",
-    colors: ["#a18cd1", "#1f1147"],
-    image: "/assets/generated/work-5.jpg",
-    summary: "A refreshed visual identity and product imagery library for a skincare line.",
-    challenge: "Bring a consistent premium look across ecommerce, social and paid.",
-    approach: "Defined a visual system, then generated and retouched a library of product scenes in it.",
-    services: ["Brand Strategy", "Content Production"],
-  },
+  // ---------- Websites ----------
+  { slug: "shopify-promo-hub", title: "Shopify Promo Hub", kind: "Website", category: "AI", tags: ["AI", "Shopify"], summary: "An AI-curated deal engine that surfaces the best offers across Shopify stores.", url: "https://shopifypromohub.com/", image: web("shopify-promo-hub"), colors: ["#c6ff3d", "#14321c"] },
+  { slug: "stackyon", title: "Stackyon", kind: "Website", category: "AI", tags: ["AI", "SaaS"], summary: "An AI-native product site, with copy, flow and visuals shipped in a week.", url: "https://stackyon.com/", image: web("stackyon"), colors: ["#7b5cff", "#120a33"] },
+  { slug: "freight-quote-center", title: "Freight Quote Center", kind: "Website", category: "WordPress", tags: ["WordPress", "Logistics"], summary: "A custom logistics quoting site: fast, indexable and built for conversion.", url: "https://www.freightquotecenter.com/", image: web("freight-quote-center"), colors: ["#5ec8ff", "#0b1f3a"] },
+  { slug: "aun-fragrances", title: "AUN Fragrances", kind: "Website", category: "WooCommerce", tags: ["WooCommerce", "Luxury retail"], summary: "A luxury fragrance storefront on WooCommerce, polished and tuned for conversion.", url: "https://aunfragrances.com/", image: web("aun-fragrances"), colors: ["#e6c88a", "#2a1a0c"] },
+  { slug: "amzur", title: "Amzur", kind: "Website", category: "WordPress", tags: ["WordPress", "Enterprise"], summary: "An enterprise services site rebuilt for speed and clarity.", url: "https://amzur.com/", image: web("amzur"), colors: ["#ff7a59", "#2b0f0a"] },
+  { slug: "dorze-data", title: "Dorze Data", kind: "Website", category: "WordPress", tags: ["WordPress", "Consulting"], summary: "A data consultancy site with a corporate feel and a custom theme.", url: "https://dorzedata.com/", image: web("dorze-data"), colors: ["#3ddc97", "#0a2a1e"] },
+  { slug: "croyant-tech", title: "Croyant Tech", kind: "Website", category: "WordPress", tags: ["WordPress", "IT services"], summary: "An IT services marketing site built from modular blocks.", url: "https://croyanttech.com/", image: web("croyant-tech"), colors: ["#4f8cff", "#0a1633"] },
+  { slug: "tech-is-our-passion", title: "Tech is our Passion", kind: "Website", category: "WordPress", tags: ["WordPress", "Community"], summary: "A tech community site celebrating visionaries and innovators.", url: "https://techisourpassion.com/", image: web("tech-is-our-passion"), colors: ["#ff5f9e", "#2b0a1c"] },
+  { slug: "ncs-london", title: "NCS London", kind: "Website", category: "WordPress", tags: ["WordPress", "Consulting"], summary: "A UK consultancy site with a bespoke WordPress build.", image: web("ncs-london"), colors: ["#f2e8cf", "#1d2b22"] },
+  { slug: "chaitanya-saradhi", title: "Chaitanya Saradhi", kind: "Website", category: "WordPress", tags: ["WordPress", "Non-profit"], summary: "A non-profit site focused on empowering students in the digital age.", image: web("chaitanya-saradhi"), colors: ["#ffb347", "#3a1f05"] },
+  { slug: "awareness-usa", title: "Awareness USA", kind: "Website", category: "WordPress", tags: ["WordPress", "Non-profit"], summary: "A tutoring non-profit site with a clear mission and strong calls to action.", image: web("awareness-usa"), colors: ["#5ec8ff", "#102a3a"] },
+
+  // ---------- Design (Behance) ----------
+  { slug: "zest", title: "Zest: Food in a Flash", kind: "Design", category: "UI/UX", tags: ["UI/UX", "Case study"], summary: "A food delivery app UI/UX case study.", url: "https://www.behance.net/gallery/249574257/Zest-Food-in-a-Flash-UIUX-Case-Study", image: be("cd5556249574257.Y3JvcCwxMTY5LDkxNSwyMyww"), colors: ["#ffb347", "#3a1f05"] },
+  { slug: "snapmoney-agent-app", title: "SnapMoney Agent App", kind: "Design", category: "UI/UX", tags: ["Mobile app", "Fintech"], summary: "Mobile finance application design for SnapMoney agents.", url: "https://www.behance.net/gallery/249762765/SnapMoney-Agent-App-Mobile-Finance-Application-Design", image: be("24d257249762765.Y3JvcCwxMTY5LDkxNSwyMyww"), colors: ["#3ddc97", "#0a2a1e"] },
+  { slug: "aun-extrait-de-parfum", title: "AUN Extrait de Parfum", kind: "Design", category: "Branding", tags: ["Packaging", "Social media"], summary: "Packaging and social media design for a luxury fragrance.", url: "https://www.behance.net/gallery/249664403/AUN-Extrait-de-Parfum-Packaging-Social-Media-Design", image: be("347e8a249664403.Y3JvcCwxMTY5LDkxNSwyMyww"), colors: ["#e6c88a", "#2a1a0c"] },
+  { slug: "healora", title: "Healora", kind: "Design", category: "UI/UX", tags: ["Mobile app", "Healthcare"], summary: "Doctor appointment app UI/UX design.", url: "https://www.behance.net/gallery/249648355/Healora-Doctor-Appointment-App-UIUX-Design", image: be("251fcb249648355.Y3JvcCwzMDU5LDIzOTIsNTgzLDA"), colors: ["#5ec8ff", "#0b1f3a"] },
+  { slug: "orbit", title: "Orbit", kind: "Design", category: "UI/UX", tags: ["Mobile app", "Travel"], summary: "The future of flight booking, as a mobile app.", url: "https://www.behance.net/gallery/248853125/Orbit-The-Future-of-Flight-Booking-Mobile-App", image: be("7a9b14248853125.Y3JvcCwxMTY5LDkxNSwyMCww"), colors: ["#7b5cff", "#120a33"] },
+  { slug: "vedic-stone", title: "Vedic Stone", kind: "Design", category: "Web design", tags: ["Landing page", "Luxury"], summary: "A luxury architectural surfaces landing page.", url: "https://www.behance.net/gallery/248849751/Vedic-Stone-Luxury-Architectural-Surface-Landing-Page", image: be("f91dd1248849751.Y3JvcCwzODM1LDMwMDAsMzMyLDA"), colors: ["#c9b79c", "#2a2218"] },
+  { slug: "snapmoney-landing", title: "SnapMoney Landing Page", kind: "Design", category: "Web design", tags: ["Landing page", "Fintech"], summary: "A fintech landing page experience.", url: "https://www.behance.net/gallery/248849029/SnapMoney-FinTech-Landing-Page-Experience", image: be("891c35248849029.Y3JvcCwzODM1LDMwMDAsMzMyLDA"), colors: ["#3ddc97", "#0a2a1e"] },
+  { slug: "authentication-ui", title: "Authentication UI Concepts", kind: "Design", category: "UI/UX", tags: ["UI concepts"], summary: "A set of sign-in and sign-up interface concepts.", url: "https://www.behance.net/gallery/248847931/Authentication-UI-Design-Concepts", image: be("b3d4ac248847931.Y3JvcCwzODM1LDMwMDAsMzMyLDA"), colors: ["#4f8cff", "#0a1633"] },
+  { slug: "digital-marketing-mockup", title: "Digital Marketing Mockup", kind: "Design", category: "Social media", tags: ["Mockup", "Marketing"], summary: "Mobile mockups for a digital marketing campaign.", url: "https://www.behance.net/gallery/187474943/Digitla-Marketing-Mobile-Mockup", image: be("ae225f187474943.Y3JvcCwyNDczLDE5MzQsMCw3ODk"), colors: ["#ff5f9e", "#2b0a1c"] },
+  { slug: "o9-infra-logo", title: "o9 Infra Logo", kind: "Design", category: "Branding", tags: ["Logo"], summary: "Logo design for o9 Infra.", url: "https://www.behance.net/gallery/122325061/o9-Infra-Logo", image: be("577ca8122325061.Y3JvcCwxMzgwLDEwODAsMjcwLDA"), colors: ["#f2e8cf", "#1d2b22"] },
+  { slug: "maruthi-logo", title: "Maruthi Logo", kind: "Design", category: "Branding", tags: ["Logo"], summary: "Logo design for Maruthi.", url: "https://www.behance.net/gallery/122324427/Maruthi-logo", image: be("cd01fd122324427.Y3JvcCwyMjM0LDE3NDgsMTIxLDA"), colors: ["#ff7a59", "#2b0f0a"] },
+  { slug: "grocery-store-card", title: "Grocery Store Card", kind: "Design", category: "Print", tags: ["Card design"], summary: "Card design for a grocery store.", url: "https://www.behance.net/gallery/122319941/Grocery-Store-Card-Design", image: be("5948ae122319941.Y3JvcCw0MjcwLDMzNDAsMjUzLDA"), colors: ["#c6ff3d", "#14321c"] },
 ];
 
+export const featuredProjects = ["zest", "shopify-promo-hub", "vedic-stone", "aun-fragrances", "orbit", "stackyon"]
+  .map((s) => projects.find((p) => p.slug === s)!);
+
+export const BEHANCE_URL = "https://www.behance.net/ferozshaik665e";
+export const CONTACT_EMAIL = "contact@f3minds.com";
+
 export const studioPrompts = [
-  { label: "Product film", prompt: "Sleek sneaker floating mid-air, violet rim light, slow orbit camera", image: "/assets/generated/studio.jpg", colors: ["#7b5cff", "#c6ff3d"] },
-  { label: "Fashion editorial", prompt: "Model in bold spring streetwear, coral and purple grade, magazine cover", image: "/assets/generated/work-1.jpg", colors: ["#ff5f6d", "#5b2cff"] },
-  { label: "Beverage splash", prompt: "Sparkling can splashing in clear water, cyan backlight, slow motion", image: "/assets/generated/work-2.jpg", colors: ["#00d2ff", "#0b1f3a"] },
-  { label: "Luxury property", prompt: "Modern villa at golden hour, infinity pool, wide drone push-in", image: "/assets/generated/work-4.jpg", colors: ["#ffb347", "#7a1f5c"] },
+  { label: "Product film", prompt: "Sleek sneaker floating mid-air, violet rim light, slow orbit camera", image: "/assets/hf/studio.jpg", colors: ["#7b5cff", "#c6ff3d"] },
+  { label: "Fashion editorial", prompt: "Model in bold spring streetwear, coral and purple grade, magazine cover", image: "/assets/hf/work-1.jpg", colors: ["#ff5f6d", "#5b2cff"] },
+  { label: "Beverage splash", prompt: "Sparkling can splashing in clear water, cyan backlight, slow motion", image: "/assets/hf/work-2.jpg", colors: ["#00d2ff", "#0b1f3a"] },
+  { label: "Luxury property", prompt: "Modern villa at golden hour, infinity pool, wide drone push-in", image: "/assets/hf/work-4.jpg", colors: ["#ffb347", "#7a1f5c"] },
 ] as const;

@@ -27,6 +27,7 @@ export default function Footer() {
         </div>
         <div className="footer-base">
           <span>© {new Date().getFullYear()} F3 Minds</span>
+          <a href="mailto:contact@f3minds.com">contact@f3minds.com</a>
           <span>Fast ideas · Fearless creative · Future-ready growth</span>
         </div>
       </motion.div>

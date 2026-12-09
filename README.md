@@ -40,6 +40,7 @@ ffmpeg -i raw.mp4 -c:v libx264 -g 1 -crf 22 -an -movflags +faststart public/asse
 
 ## Edit content
 
-- Services, case studies and studio prompts: `lib/data.ts`. The case studies are sample entries; replace them with real work.
-- Enquiry inbox: `CONTACT_EMAIL` in `components/ContactFlow.tsx`.
+- Services, projects and studio prompts: `lib/data.ts`. Websites come from the Lovable portfolio, design work from [Behance](https://www.behance.net/ferozshaik665e) (covers load from Behance).
+- Website screenshots: drop a screenshot at `public/assets/work/<slug>.jpg` (e.g. `stackyon.jpg`) and it replaces the browser-frame placeholder.
+- Enquiry inbox: `CONTACT_EMAIL` in `lib/data.ts` (contact@f3minds.com).
 - Colours and type: variables at the top of `app/globals.css`.

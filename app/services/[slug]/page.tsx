@@ -5,6 +5,7 @@ import { projects, services } from "@/lib/data";
 import SplitText from "@/components/SplitText";
 import Reveal from "@/components/Reveal";
 import Visual from "@/components/Visual";
+import ProjectCover from "@/components/ProjectCover";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -21,7 +22,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (i < 0) notFound();
   const s = services[i];
   const next = services[(i + 1) % services.length];
-  const related = projects.filter((p) => p.services.includes(s.title)).slice(0, 2);
+  const match: Record<string, (p: (typeof projects)[number]) => boolean> = {
+    "brand-strategy": (p) => p.category === "Branding",
+    "web-experiences": (p) => p.kind === "Website",
+    "social-media": (p) => p.category === "Social media" || p.tags.includes("Social media"),
+    "content-production": (p) => p.kind === "Design",
+    "ai-video-ads": (p) => p.category === "AI",
+    "performance-marketing": (p) => p.tags.includes("Shopify") || p.category === "WooCommerce",
+  };
+  const related = projects.filter(match[s.slug] ?? (() => false)).slice(0, 2);
 
   return (
     <>
@@ -48,7 +57,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="grid-2">
             {related.map((p) => (
               <Link key={p.slug} href={`/work/${p.slug}`} className="work-tile" data-cursor="View">
-                <Visual src={p.image} colors={p.colors} className="zoom" />
+                <ProjectCover p={p} className="zoom" />
                 <span>{p.title}</span>
               </Link>
             ))}

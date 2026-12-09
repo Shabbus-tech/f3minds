@@ -2,10 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { services } from "@/lib/data";
-
-// The inbox that receives enquiries. Change it here.
-const CONTACT_EMAIL = "hello@f3minds.com";
+import { CONTACT_EMAIL, services } from "@/lib/data";
 
 const mixMap: Record<string, string> = { strategy: "Brand Strategy", video: "AI Video & Ads", social: "Social Media", ads: "Performance Marketing" };
 const budgets = ["Under $5k", "$5k – $15k", "$15k – $50k", "$50k+"];

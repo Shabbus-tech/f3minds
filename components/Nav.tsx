@@ -43,7 +43,7 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`nav ${scrolled ? "scrolled" : ""} ${hidden && !open ? "hide" : ""}`}>
+      <header className={`nav ${scrolled ? "scrolled" : ""} ${hidden && !open ? "hide" : ""} ${pathname === "/v2" && !scrolled && !open ? "light" : ""}`}>
         <Link href="/" className="logo" aria-label="F3 Minds home">
           <span className="logo-mark">F3</span><span className="logo-word">MINDS</span>
         </Link>

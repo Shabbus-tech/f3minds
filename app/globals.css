@@ -363,3 +363,69 @@ a:hover .zoom { transform: scale(1.08); }
 .menu-foot a { text-decoration: underline; }
 .link { text-decoration: underline; color: var(--accent); }
 .work-tile .browser-fallback, .hwork-card .browser-fallback { visibility: hidden; }
+
+/* ================= WOW HOME ================= */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* particle hero */
+.phero { height: 420vh; position: relative; }
+.phero-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.phero-bg { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, #0f2a1a 0%, #06100b 60%, #030805 100%); }
+.phero-canvas { position: absolute; inset: 0; }
+.phero-a, .phero-b, .phero-c { position: absolute; z-index: 2; pointer-events: none; }
+.phero-c .row, .phero-c a { pointer-events: auto; }
+.phero-a { left: 0; right: 0; bottom: 3rem; text-align: center; }
+.phero-hint { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; }
+.phero-b { left: var(--pad); top: 50%; translate: 0 -50%; }
+.phero-b h2, .phero-c h2 { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: clamp(2.6rem, 6vw, 6rem); line-height: 0.92; }
+.phero-b em, .phero-c em, .trail h2 em { font-style: normal; color: var(--accent); }
+.phero-c { left: var(--pad); bottom: 4rem; }
+.phero-c .row { margin-top: 2rem; }
+.phero-progress { position: absolute; right: var(--pad); top: 50%; translate: 0 -50%; width: 2px; height: 120px; background: var(--line); }
+.phero-progress div { width: 100%; height: 100%; background: var(--accent); transform-origin: top; }
+
+/* stacking cards */
+.stack { padding: clamp(5rem, 10vw, 8rem) var(--pad) 10vh; }
+.stack-head { margin-bottom: 4rem; }
+.stack-slot { height: 100vh; position: relative; }
+.stack-slot:last-child { height: 85vh; }
+.stack-card {
+  position: sticky; height: 78vh; border-radius: 36px; padding: clamp(1.5rem, 4vw, 3.5rem);
+  display: flex; flex-direction: column; justify-content: space-between; transform-origin: top center;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45); overflow: hidden;
+}
+.stack-card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 100% 0%, rgba(255, 255, 255, 0.25), transparent 60%); pointer-events: none; }
+.stack-top { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; gap: 1rem; }
+.stack-card h3 { font-size: clamp(3.5rem, 12vw, 12rem); line-height: 0.85; }
+.stack-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+.stack-bottom p { max-width: 520px; font-size: clamp(1rem, 1.4vw, 1.2rem); font-weight: 500; }
+.stack-link { flex-shrink: 0; padding: 1rem 1.6rem; border-radius: 999px; border: 2px solid; font-weight: 700; transition: transform 0.3s; position: relative; z-index: 2; }
+.stack-link:hover { transform: scale(1.06); }
+
+/* 3D ring gallery */
+.ring { height: 420vh; position: relative; --ring-r: clamp(360px, 42vw, 720px); }
+.ring-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; perspective: 1600px; user-select: none; touch-action: pan-y; background: radial-gradient(50% 50% at 50% 50%, #12301f, var(--bg) 70%); }
+.ring-title { position: absolute; z-index: 1; text-align: center; pointer-events: none; }
+.ring-title a { pointer-events: auto; }
+.ring-title h2 { font-family: var(--display); font-weight: 400; font-size: clamp(5rem, 16vw, 15rem); line-height: 0.82; margin-bottom: 1.5rem; color: var(--cream); }
+.ring-stage { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; }
+.ring-spin { position: relative; width: clamp(200px, 22vw, 340px); aspect-ratio: 4 / 5; transform-style: preserve-3d; }
+.ring-card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; backface-visibility: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); border: 1px solid rgba(242, 232, 207, 0.12); }
+.ring-card .browser { padding: 1rem 1rem 0; }
+.ring-card .browser-title { font-size: 1.6rem; }
+.ring-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 1rem 0.9rem; background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)); font-family: var(--display); text-transform: uppercase; font-size: 1.3rem; }
+
+/* image trail finale */
+.trail { position: relative; height: 100vh; overflow: hidden; display: grid; place-items: center; background: var(--bg); }
+.trail-img { position: absolute; width: clamp(160px, 18vw, 260px); aspect-ratio: 4 / 5; margin: calc(clamp(160px, 18vw, 260px) * -0.625) 0 0 calc(clamp(160px, 18vw, 260px) * -0.5); border-radius: 16px; overflow: hidden; pointer-events: none; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
+.trail-img img { width: 100%; height: 100%; object-fit: cover; }
+.trail-content { position: relative; z-index: 2; text-align: center; pointer-events: none; mix-blend-mode: normal; }
+.trail h2 { font-family: var(--display); font-weight: 400; font-size: clamp(3.5rem, 11vw, 11rem); line-height: 0.88; margin-bottom: 2.5rem; }
+.trail-btn { pointer-events: auto; display: inline-grid; place-items: center; width: 180px; height: 180px; border-radius: 50%; background: var(--accent); color: #07120a; font-weight: 700; font-size: 1.05rem; transition: transform 0.4s var(--ease); }
+.trail-btn:hover { transform: scale(1.12); }
+
+@media (max-width: 760px) {
+  .stack-bottom { flex-direction: column; align-items: flex-start; }
+  .phero-b { top: auto; bottom: 18vh; translate: none; }
+  .ring { --ring-r: 260px; }
+}

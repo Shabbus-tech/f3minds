@@ -84,7 +84,7 @@ export default function StudioPlayground() {
             <p className="pg-typed">{typed}<span className="caret" /></p>
           )}
         </div>
-        <button className="btn" onClick={run} disabled={state === "running"} data-cursor="Generate">
+        <button className="btn" onClick={run} disabled={state === "running"}>
           {state === "running" ? "Generating…" : "Generate with Higgsfield"}
         </button>
         {!live && <p className="small muted">Demo mode: shows results we generated earlier with these prompts.</p>}

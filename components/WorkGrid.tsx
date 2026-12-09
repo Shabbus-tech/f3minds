@@ -36,7 +36,7 @@ export default function WorkGrid() {
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.5 }}
             >
-              <Link href={`/work/${p.slug}`} className="work-tile" data-cursor="View">
+              <Link href={`/work/${p.slug}`} className="work-tile">
                 <ProjectCover p={p} className="zoom" />
                 <div className="work-tile-meta">
                   <span>{p.kind} · {p.category}</span>

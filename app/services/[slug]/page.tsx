@@ -26,7 +26,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <section className="page-hero">
-        <p className="label">( {s.num} — {s.title} )</p>
+        <p className="label">{s.num} — {s.title}</p>
         <SplitText as="h1" className="page-title" text={s.headline.toUpperCase()} />
         <p className="lede">{s.description}</p>
       </section>
@@ -40,7 +40,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <Link href={`/contact?service=${s.slug}`} className="btn">Talk to us about {s.short} <span aria-hidden>→</span></Link>
         </Reveal>
       </section>
-      <Link href={`/services/${next.slug}`} className="next-link" data-cursor="Next">
+      <Link href={`/services/${next.slug}`} className="next-link">
         <span className="label">Next service</span>
         <span className="next-title">{next.title}</span>
       </Link>

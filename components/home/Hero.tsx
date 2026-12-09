@@ -1,79 +1,40 @@
-"use client";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import Magnetic from "../Magnetic";
 
-const Sculpture = dynamic(() => import("./Sculpture"), { ssr: false });
-
-type Mode = "pending" | "full" | "lite" | "static";
-
-function detect(): Mode {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "static";
-  try {
-    const c = document.createElement("canvas");
-    if (!(c.getContext("webgl2") || c.getContext("webgl"))) return "static";
-  } catch {
-    return "static";
-  }
-  const small = window.innerWidth < 900 || (navigator.hardwareConcurrency ?? 8) <= 4;
-  return small ? "lite" : "full";
-}
-
-const lines = ["WE TURN", "BIG IDEAS", "INTO BIGGER", "BUSINESSES."];
-
+/** Clarity-first hero: message on the left, a restrained F3 mark on the right. */
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const [mode, setMode] = useState<Mode>("pending");
-  useEffect(() => setMode(detect()), []);
-
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const copyY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-30%"]);
-  const copyO = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
-  const wipe = useTransform(scrollYProgress, [0.55, 1], ["circle(0% at 62% 50%)", "circle(150% at 62% 50%)"]);
-  const statement = useTransform(scrollYProgress, [0.3, 0.45, 0.55, 0.62], [0, 1, 1, 0]);
-
   return (
-    <section ref={ref} className="hero">
-      <div className="hero-sticky">
-        <div className="hero-grain" aria-hidden />
-        <div className="hero-3d" aria-hidden>
-          {(mode === "full" || mode === "lite") && <Sculpture progress={scrollYProgress} lite={mode === "lite"} />}
-          {mode === "static" && <div className="hero-fallback"><span /><span /><span /><i /></div>}
+    <section className="h-hero">
+      <div className="h-hero-copy">
+        <p className="kicker"><span className="kdot" aria-hidden /> F3 MINDS — Minds That Move Brands.</p>
+        <h1 className="h-hero-title">
+          <span className="hl-line">WE TURN BIG IDEAS</span>
+          <span className="hl-line">INTO <em>BIGGER</em> BUSINESSES.</span>
+        </h1>
+        <p className="h-hero-sub">
+          We combine digital marketing, branding, creative design and technology to help businesses attract customers, build stronger brands and grow with confidence.
+        </p>
+        <div className="h-hero-cta">
+          <Link href="#contact" className="btn btn-lg">Let&apos;s Talk About Your Growth <span aria-hidden>→</span></Link>
+          <Link href="#services" className="btn btn-line btn-lg">Explore Our Services</Link>
         </div>
-
-        <motion.div className="hero-copy" style={{ y: copyY, opacity: copyO }}>
-          <p className="kicker"><span className="dot" /> F3 MINDS — Minds That Move Brands.</p>
-          <h1 className="hero-title">
-            {lines.map((l, i) => (
-              <span key={l} className="line-mask">
-                <motion.span
-                  className={i === 2 ? "line accent-line" : "line"}
-                  initial={{ y: "105%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 1.1, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {l}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-          <motion.div className="hero-bottom" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.8 }}>
-            <p>We combine strategy, creative thinking, digital experiences and AI-powered technology to help ambitious brands get noticed, connect with customers and grow faster.</p>
-            <div className="row">
-              <Magnetic><Link href="/contact" className="btn">Let&apos;s Build Something <span aria-hidden>→</span></Link></Magnetic>
-              <Link href="/work" className="btn btn-line">Explore Our Work</Link>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        <motion.p className="hero-statement" style={{ opacity: statement }} aria-hidden>
-          Strategy · Creativity · Technology
-        </motion.p>
-
-        <div className="hero-scroll" aria-hidden><span>Scroll</span></div>
-        <motion.div className="hero-wipe" style={{ clipPath: wipe }} aria-hidden />
+        <ul className="h-hero-list" aria-label="What we do">
+          <li>Digital Marketing</li><li>Branding</li><li>Websites</li><li>AI Solutions</li><li>Apps</li><li>Creative Production</li>
+        </ul>
+      </div>
+      <div className="h-hero-visual" aria-hidden>
+        <svg viewBox="0 0 480 480">
+          <circle cx="240" cy="240" r="226" className="r1" />
+          <circle cx="240" cy="240" r="170" className="r2" />
+          <circle cx="240" cy="240" r="114" className="r3" />
+          <path d="M240 14 A226 226 0 0 1 466 240" className="a1" />
+          <path d="M240 70 A170 170 0 0 1 410 240" className="a2" />
+          <path d="M240 126 A114 114 0 0 1 354 240" className="a3" />
+          <circle cx="240" cy="240" r="62" className="core" />
+          <text x="240" y="254" textAnchor="middle" className="mono">F3</text>
+          <text x="226" y="18" textAnchor="end" className="tag">FLOURISH</text>
+          <text x="226" y="74" textAnchor="end" className="tag">FIND</text>
+          <text x="226" y="130" textAnchor="end" className="tag">FRAME</text>
+        </svg>
       </div>
     </section>
   );

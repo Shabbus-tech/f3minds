@@ -43,7 +43,7 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`nav ${scrolled ? "scrolled" : ""} ${hidden && !open ? "hide" : ""} ${pathname === "/v2" && !scrolled && !open ? "light" : ""}`}>
+      <header className={`nav ${scrolled ? "scrolled" : ""} ${hidden && !open ? "hide" : ""}`}>
         <Link href="/" className="logo" aria-label="F3 Minds home">
           <span className="logo-mark">F3</span><span className="logo-word">MINDS</span>
         </Link>
@@ -53,7 +53,7 @@ export default function Nav() {
           ))}
         </nav>
         <div className="nav-right">
-          <Magnetic><Link href="/contact" className="btn btn-sm nav-cta">Let&apos;s Talk</Link></Magnetic>
+          <Magnetic><Link href="/contact" className="btn btn-sm nav-cta">Let&apos;s Talk About Growth</Link></Magnetic>
           <button className={`burger ${open ? "open" : ""}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
             <span /><span />
           </button>
@@ -67,12 +67,12 @@ export default function Nav() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.25 }}
           >
             <ul>
               {links.map((l, i) => (
                 <li key={l.href} className="menu-mask">
-                  <motion.div initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "110%" }} transition={{ duration: 0.6, delay: 0.2 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}>
+                  <motion.div initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "110%" }} transition={{ duration: 0.25, delay: 0.05 + i * 0.03 }}>
                     <Link href={l.href} className={isActive(l.href) ? "active" : ""}><small>0{i + 1}</small>{l.label}</Link>
                   </motion.div>
                 </li>

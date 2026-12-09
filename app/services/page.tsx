@@ -13,7 +13,7 @@ export default function ServicesPage() {
   return (
     <>
       <section className="page-hero">
-        <p className="label">( Services )</p>
+        <p className="label">Services</p>
         <SplitText as="h1" className="page-title" text="ONE PARTNER. EVERYTHING YOUR BRAND NEEDS TO GROW." />
         <p className="lede">From building your identity to growing your digital presence, we bring strategy, creativity and technology together under one roof.</p>
       </section>

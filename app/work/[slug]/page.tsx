@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="row">
           {p.url ? (
             <Magnetic>
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn" data-cursor="Open">
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn">
                 {isWeb ? "Visit live site ↗" : "View full case study on Behance ↗"}
               </a>
             </Magnetic>
@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="muted">More design work on <a href={BEHANCE_URL} target="_blank" rel="noopener noreferrer" className="link">Behance ↗</a></p>
         </section>
       )}
-      <Link href={`/work/${next.slug}`} className="next-link" data-cursor="Next">
+      <Link href={`/work/${next.slug}`} className="next-link">
         <span className="eyebrow">Next project</span>
         <span className="next-title">{next.title}</span>
       </Link>

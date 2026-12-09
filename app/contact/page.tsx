@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
-import SplitText from "@/components/SplitText";
-import ContactFlow from "@/components/ContactFlow";
+import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = { title: "Contact", description: "Tell us about your business and goals. contact@f3minds.com" };
+export const metadata: Metadata = { title: "Contact", description: "Tell us about your business and goals and we'll come back with ideas. contact@f3minds.com" };
 
 export default function ContactPage() {
   return (
-    <>
-      <section className="page-hero">
-        <p className="label">( Contact )</p>
-        <SplitText as="h1" className="page-title" text="YOUR NEXT BIG MOVE STARTS HERE." />
-        <p className="lede">Prefer email? Write to <a className="link" href="mailto:contact@f3minds.com">contact@f3minds.com</a></p>
-      </section>
-      <section className="section">
-        <Suspense><ContactFlow /></Suspense>
-      </section>
-    </>
+    <section className="final contact-page" aria-labelledby="contact-h">
+      <div className="final-copy">
+        <p className="label">Contact</p>
+        <h1 id="contact-h" className="page-title">READY TO MAKE YOUR <span className="o">NEXT MOVE?</span></h1>
+        <p className="sec-sub">Let&apos;s turn your business challenges into meaningful opportunities. Tell us a little about your goals and we&apos;ll reply with ideas and next steps.</p>
+        <ul className="final-points">
+          <li>No-obligation first conversation</li>
+          <li>India and international clients</li>
+          <li>One partner for marketing, brand and technology</li>
+        </ul>
+        <p className="muted">Prefer email? <a className="link" href="mailto:contact@f3minds.com">contact@f3minds.com</a></p>
+        <p className="muted">Not sure where to start? <Link className="link" href="/#growth-check">Try the Growth Opportunity Finder</Link></p>
+      </div>
+      <div className="final-form">
+        <Suspense><ContactForm source="Contact page" /></Suspense>
+      </div>
+    </section>
   );
 }

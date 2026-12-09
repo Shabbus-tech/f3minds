@@ -1,46 +1,30 @@
-"use client";
 import Link from "next/link";
-import { useState } from "react";
-import { motion } from "framer-motion";
 import { engagementModels } from "@/lib/data";
 
-/** A comparison table, not pricing cards. Hover or tap a model to focus its column. */
-export default function Engagement() {
-  const [focus, setFocus] = useState(1);
-  const rows = Object.keys(engagementModels[0].rows) as (keyof (typeof engagementModels)[0]["rows"])[];
-
+export default function Engagement({ toPage = false }: { toPage?: boolean }) {
   return (
-    <section className="eng">
-      <header className="eng-head">
-        <p className="label">( Engagement models )</p>
-        <h2 className="h-lg">BUILT AROUND <span className="o">YOUR WAY OF WORKING.</span></h2>
-        <p className="lede">Different businesses need different kinds of partnerships. Choose an engagement model that matches your goals.</p>
-      </header>
-
-      <div className="eng-table" role="table" aria-label="Engagement models compared">
-        <div className="eng-row eng-top" role="row">
-          <div role="columnheader" />
-          {engagementModels.map((m, i) => (
-            <button key={m.slug} role="columnheader" className={`eng-col-head ${focus === i ? "on" : ""}`} onMouseEnter={() => setFocus(i)} onClick={() => setFocus(i)}>
-              <span className="eng-idx">0{i + 1}</span>
-              <span className="eng-name">{m.name}</span>
-              <span className="eng-sum">{m.summary}</span>
-              {focus === i && <motion.span layoutId="eng-hl" className="eng-hl" />}
-            </button>
-          ))}
+    <section className="engage" aria-labelledby="eng-h">
+      <header className="sec-head split" data-reveal>
+        <div>
+          <p className="label">Engagement models</p>
+          <h2 id="eng-h" className="h2">FLEXIBLE WAYS TO WORK TOGETHER.</h2>
         </div>
-        {rows.map((r) => (
-          <div key={r} className="eng-row" role="row">
-            <div className="eng-label" role="rowheader">{r}</div>
-            {engagementModels.map((m, i) => (
-              <div key={m.slug} role="cell" className={`eng-cell ${focus === i ? "on" : ""}`} onMouseEnter={() => setFocus(i)}>{m.rows[r]}</div>
-            ))}
+        <p className="sec-sub">Start with a single project or build a long-term partnership. We&apos;ll recommend what fits.</p>
+      </header>
+      <div className="eng-cols">
+        {engagementModels.map((m, i) => (
+          <div key={m.slug} className={`eng-col ${i === 1 ? "feat" : ""}`} data-reveal>
+            <p className="eng-n">0{i + 1}</p>
+            <h3>{m.name}</h3>
+            <p className="eng-for"><span>Suitable for</span>{m.suits}</p>
+            <dl>
+              <div><dt>Scope</dt><dd>{m.rows.Scope}</dd></div>
+              <div><dt>Duration</dt><dd>{m.rows.Duration}</dd></div>
+              <div><dt>Rhythm</dt><dd>{m.rows.Rhythm}</dd></div>
+            </dl>
+            <Link href={toPage ? `/contact?model=${m.slug}` : `/contact?model=${m.slug}`} className={`btn ${i === 1 ? "" : "btn-line"}`}>Enquire about {m.name} <span aria-hidden>→</span></Link>
           </div>
         ))}
-      </div>
-      <div className="eng-cta">
-        <Link href={`/contact?model=${engagementModels[focus].slug}`} className="btn">Find Your Engagement Model <span aria-hidden>→</span></Link>
-        <p className="muted small">Not sure which fits? We&apos;ll recommend one after a short conversation.</p>
       </div>
     </section>
   );

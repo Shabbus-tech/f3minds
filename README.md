@@ -1,39 +1,45 @@
-# F3 Minds — Marketing Agency Website
+# F3 Minds: interactive agency website
 
-A fast, static, single-page website for **F3 Minds**, an AI-powered marketing agency. No build step: open `index.html` or host the folder anywhere (GitHub Pages, Netlify, Vercel).
+A multi-page, scroll-driven site for **F3 Minds**, built in the style of Higgsfield-powered product sites. Higgsfield videos play as you scroll, big type sits behind the hero object, and visitors can drop "ingredients" into their growth mix.
 
-## Structure
+**Stack:** Next.js 16 (App Router, TypeScript) · Framer Motion · Lenis smooth scroll · React Three Fiber (3D placeholders)
 
-```
-index.html              page markup (hero, services, work, AI studio, process, contact)
-css/style.css           styles, animations, responsive layout
-js/main.js              nav, scroll reveals, contact form (set CONTACT_EMAIL here)
-assets/generated/       visuals generated with Higgsfield
-scripts/prompts.json    prompts for every image on the site
-scripts/generate_assets.py  pulls images from the Higgsfield API
-```
+## Pages
 
-## Visuals with Higgsfield
+| Route | What's interactive |
+|---|---|
+| `/` | Scroll-scrubbed smoke reveal with split giant type, pour scene (Find / Forge / Fly), **Make it grow** mix builder, cursor-following service previews, horizontal-scroll case studies |
+| `/services`, `/services/[slug]` | Animated accordion, per-service pages |
+| `/work`, `/work/[slug]` | Animated category filter, case studies with clip-path parallax |
+| `/studio` | Higgsfield prompt playground (demo or live), pipeline |
+| `/about` | Scroll-lit manifesto text, values |
+| `/contact` | Three-step enquiry; picks up the mix from the home page |
 
-Every image slot shows a branded gradient until its Higgsfield file exists, so the site looks finished either way.
+Site-wide: preloader, page-transition curtain, custom cursor, magnetic buttons, full-screen menu, scroll-velocity marquees.
 
-**Images (API):**
+## Run locally
 
 ```bash
-pip install higgsfield-client requests
-export HF_KEY="key-id:key-secret"     # create at https://cloud.higgsfield.ai
-python scripts/generate_assets.py
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-This writes `hero.jpg`, `studio.jpg` and `work-1.jpg` … `work-5.jpg` into `assets/generated/`. Edit `scripts/prompts.json` to change the look.
+## Deploy on Vercel
 
-**Videos:** in the Higgsfield app, turn `hero.jpg` and `studio.jpg` into image-to-video clips (a slow camera push works well), then save them as:
+Import the repo in Vercel. It detects Next.js, so no settings are needed. Set the env vars from `.env.example` only if you want live generation on `/studio`.
 
-- `assets/generated/hero.mp4` (16:9, background of the hero)
-- `assets/generated/studio.mp4` (9:16, plays inside the phone mockup)
+## Higgsfield visuals
 
-Keep them short (5–8 s) and under ~5 MB so the page stays fast.
+All media lives in `public/assets/hf/`. The full list of files, prompts and video motions is in **[HIGGSFIELD_ASSETS.md](HIGGSFIELD_ASSETS.md)**. Until a file exists, its slot shows a 3D object, an animated fallback or a branded gradient, so the site works at every stage.
 
-## Publish on GitHub Pages
+Scroll-scrubbed videos need a keyframe on every frame:
 
-Settings → Pages → Source: *Deploy from a branch* → `main` / root.
+```bash
+ffmpeg -i raw.mp4 -c:v libx264 -g 1 -crf 22 -an -movflags +faststart public/assets/hf/reveal.mp4
+```
+
+## Edit content
+
+- Services, case studies and studio prompts: `lib/data.ts`. The case studies are sample entries; replace them with real work.
+- Enquiry inbox: `CONTACT_EMAIL` in `components/ContactFlow.tsx`.
+- Colours and type: variables at the top of `app/globals.css`.
